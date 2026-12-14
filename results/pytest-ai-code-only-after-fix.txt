@@ -1,0 +1,124 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/claude/lab14
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10
+collected 33 items
+
+tests_ai_code_only/test_validators.py ......FFF.F......................  [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_is_valid_email[@-True] __________________________
+
+email = '@', expected = True
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            ("user@example.com", True),
+            ("user@gmail.com", True),
+            ("user@test.com", False),
+            ("admin@test.com", False),
+            ("invalid-email", False),
+            ("", False),
+            ("@", True),
+            ("user@", True),
+            ("@example.com", True),
+            ("user@test.com.extra", True),
+            ("user@TEST.COM", True),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert False is True
+E        +  where False = <function is_valid_email at 0x7fe64508d120>('@')
+E        +    where <function is_valid_email at 0x7fe64508d120> = validators.is_valid_email
+
+tests_ai_code_only/test_validators.py:22: AssertionError
+_______________________ test_is_valid_email[user@-True] ________________________
+
+email = 'user@', expected = True
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            ("user@example.com", True),
+            ("user@gmail.com", True),
+            ("user@test.com", False),
+            ("admin@test.com", False),
+            ("invalid-email", False),
+            ("", False),
+            ("@", True),
+            ("user@", True),
+            ("@example.com", True),
+            ("user@test.com.extra", True),
+            ("user@TEST.COM", True),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert False is True
+E        +  where False = <function is_valid_email at 0x7fe64508d120>('user@')
+E        +    where <function is_valid_email at 0x7fe64508d120> = validators.is_valid_email
+
+tests_ai_code_only/test_validators.py:22: AssertionError
+____________________ test_is_valid_email[@example.com-True] ____________________
+
+email = '@example.com', expected = True
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            ("user@example.com", True),
+            ("user@gmail.com", True),
+            ("user@test.com", False),
+            ("admin@test.com", False),
+            ("invalid-email", False),
+            ("", False),
+            ("@", True),
+            ("user@", True),
+            ("@example.com", True),
+            ("user@test.com.extra", True),
+            ("user@TEST.COM", True),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert False is True
+E        +  where False = <function is_valid_email at 0x7fe64508d120>('@example.com')
+E        +    where <function is_valid_email at 0x7fe64508d120> = validators.is_valid_email
+
+tests_ai_code_only/test_validators.py:22: AssertionError
+___________________ test_is_valid_email[user@TEST.COM-True] ____________________
+
+email = 'user@TEST.COM', expected = True
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            ("user@example.com", True),
+            ("user@gmail.com", True),
+            ("user@test.com", False),
+            ("admin@test.com", False),
+            ("invalid-email", False),
+            ("", False),
+            ("@", True),
+            ("user@", True),
+            ("@example.com", True),
+            ("user@test.com.extra", True),
+            ("user@TEST.COM", True),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert False is True
+E        +  where False = <function is_valid_email at 0x7fe64508d120>('user@TEST.COM')
+E        +    where <function is_valid_email at 0x7fe64508d120> = validators.is_valid_email
+
+tests_ai_code_only/test_validators.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email[@-True] - A...
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email[user@-True]
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email[@example.com-True]
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email[user@TEST.COM-True]
+========================= 4 failed, 29 passed in 0.03s =========================
