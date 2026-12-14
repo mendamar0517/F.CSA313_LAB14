@@ -1,0 +1,410 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/lab14/venv/bin/python3.12
+rootdir: /home/claude/lab14
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10
+collecting ... collected 42 items
+
+tests_ai/test_validators.py::test_is_valid_email[user@b.co-True0] PASSED [  2%]
+tests_ai/test_validators.py::test_is_valid_email[userb.co-False] PASSED  [  4%]
+tests_ai/test_validators.py::test_is_valid_email[user@@b.co-False] FAILED [  7%]
+tests_ai/test_validators.py::test_is_valid_email[u@ser@b.co-False] FAILED [  9%]
+tests_ai/test_validators.py::test_is_valid_email[user@b.co-True1] PASSED [ 11%]
+tests_ai/test_validators.py::test_is_valid_email[user@b.c.o-True] PASSED [ 14%]
+tests_ai/test_validators.py::test_is_valid_email[user@bco-False] FAILED  [ 16%]
+tests_ai/test_validators.py::test_is_valid_email[user@.co-True] PASSED   [ 19%]
+tests_ai/test_validators.py::test_is_valid_email[user@b.-True] PASSED    [ 21%]
+tests_ai/test_validators.py::test_is_valid_email[a@b.co-True] PASSED     [ 23%]
+tests_ai/test_validators.py::test_is_valid_email[@b.co-False] FAILED     [ 26%]
+tests_ai/test_validators.py::test_is_valid_email[@@b.co-False] FAILED    [ 28%]
+tests_ai/test_validators.py::test_is_valid_email[user@test.com-False] PASSED [ 30%]
+tests_ai/test_validators.py::test_is_valid_email[user@test.com.example-True] PASSED [ 33%]
+tests_ai/test_validators.py::test_is_valid_email[user@mytest.com-True] PASSED [ 35%]
+tests_ai/test_validators.py::test_is_valid_email[user@test.org-True] PASSED [ 38%]
+tests_ai/test_validators.py::test_is_valid_email[user@TEST.COM-False] FAILED [ 40%]
+tests_ai/test_validators.py::test_is_valid_email[None-False] PASSED      [ 42%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 45%]
+tests_ai/test_validators.py::test_password_strength[a-weak] PASSED       [ 47%]
+tests_ai/test_validators.py::test_password_strength[1234567-weak] PASSED [ 50%]
+tests_ai/test_validators.py::test_password_strength[abcdefg-weak] PASSED [ 52%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 54%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 57%]
+tests_ai/test_validators.py::test_password_strength[!!!!!!!!!-medium] PASSED [ 59%]
+tests_ai/test_validators.py::test_password_strength[abc1234!-strong] PASSED [ 61%]
+tests_ai/test_validators.py::test_password_strength[abc12345-strong] PASSED [ 64%]
+tests_ai/test_validators.py::test_password_strength[a12345678-strong] PASSED [ 66%]
+tests_ai/test_validators.py::test_password_strength[1234567a-strong] PASSED [ 69%]
+tests_ai/test_validators.py::test_password_strength[Abcdefg1-strong] PASSED [ 71%]
+tests_ai/test_validators.py::test_password_strength[1234567!-medium] PASSED [ 73%]
+tests_ai/test_validators.py::test_password_strength[\u043c\u043e\u043d\u0433\u043e\u043b123-strong] PASSED [ 76%]
+tests_ai/test_validators.py::test_password_strength[1234567\U0001f60a-medium] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_strength_boundary[1234567] PASSED [ 80%]
+tests_ai/test_validators.py::test_password_strength_boundary[12345678] PASSED [ 83%]
+tests_ai/test_validators.py::test_valid_email_positive_cases[user@b.co] PASSED [ 85%]
+tests_ai/test_validators.py::test_valid_email_positive_cases[a@domain.org] PASSED [ 88%]
+tests_ai/test_validators.py::test_valid_email_negative_cases[userb.co] PASSED [ 90%]
+tests_ai/test_validators.py::test_valid_email_negative_cases[user@@b.co] FAILED [ 92%]
+tests_ai/test_validators.py::test_valid_email_negative_cases[@b.co] FAILED [ 95%]
+tests_ai/test_validators.py::test_valid_email_negative_cases[user@bco] FAILED [ 97%]
+tests_ai/test_validators.py::test_valid_email_negative_cases[user@test.com] PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_is_valid_email[user@@b.co-False] _____________________
+
+email = 'user@@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            # Дүрэм 1: '@' тэмдэгт яг нэг байх ёстой
+            ("user@b.co", True),
+            ("userb.co", False),              # '@' байхгүй
+            ("user@@b.co", False),            # '@' хоёр байна
+            ("u@ser@b.co", False),            # '@' хоёр байна
+    
+            # Дүрэм 2: '@'-ийн дараах хэсэгт дор хаяж нэг '.' байх ёстой
+            ("user@b.co", True),              # Нэг цэг
+            ("user@b.c.o", True),             # Олон цэг
+            ("user@bco", False),              # Цэг байхгүй
+            ("user@.co", True),               # спек тодорхойгүй: домэйны цэгийн байрлал
+            ("user@b.", True),                # спек тодорхойгүй: цэгийн дараах хэсэг хоосон
+    
+            # Дүрэм 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой
+            ("a@b.co", True),                 # Хамгийн бага нэг тэмдэгт
+            ("@b.co", False),                 # Хоосон хэсэг
+            ("@@b.co", False),                # Хоосон хэсэг болон олон '@'
+    
+            # Дүрэм 4: test.com домэйныг хүлээж авахгүй
+            ("user@test.com", False),
+            ("user@test.com.example", True),
+            ("user@mytest.com", True),
+            ("user@test.org", True),
+            ("user@TEST.COM", False),         # спек тодорхойгүй: том, жижиг үсгийн ялгаа
+    
+            # спек тодорхойгүй: None болон тэмдэгт мөр биш оролт
+            (None, False),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+        if email is None:
+            with pytest.raises((TypeError, AttributeError)):
+                validators.is_valid_email(email)
+        else:
+>           assert validators.is_valid_email(email) is expected
+E           AssertionError: assert True is False
+E            +  where True = <function is_valid_email at 0x7f89ed6a14e0>('user@@b.co')
+E            +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:44: AssertionError
+____________________ test_is_valid_email[u@ser@b.co-False] _____________________
+
+email = 'u@ser@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            # Дүрэм 1: '@' тэмдэгт яг нэг байх ёстой
+            ("user@b.co", True),
+            ("userb.co", False),              # '@' байхгүй
+            ("user@@b.co", False),            # '@' хоёр байна
+            ("u@ser@b.co", False),            # '@' хоёр байна
+    
+            # Дүрэм 2: '@'-ийн дараах хэсэгт дор хаяж нэг '.' байх ёстой
+            ("user@b.co", True),              # Нэг цэг
+            ("user@b.c.o", True),             # Олон цэг
+            ("user@bco", False),              # Цэг байхгүй
+            ("user@.co", True),               # спек тодорхойгүй: домэйны цэгийн байрлал
+            ("user@b.", True),                # спек тодорхойгүй: цэгийн дараах хэсэг хоосон
+    
+            # Дүрэм 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой
+            ("a@b.co", True),                 # Хамгийн бага нэг тэмдэгт
+            ("@b.co", False),                 # Хоосон хэсэг
+            ("@@b.co", False),                # Хоосон хэсэг болон олон '@'
+    
+            # Дүрэм 4: test.com домэйныг хүлээж авахгүй
+            ("user@test.com", False),
+            ("user@test.com.example", True),
+            ("user@mytest.com", True),
+            ("user@test.org", True),
+            ("user@TEST.COM", False),         # спек тодорхойгүй: том, жижиг үсгийн ялгаа
+    
+            # спек тодорхойгүй: None болон тэмдэгт мөр биш оролт
+            (None, False),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+        if email is None:
+            with pytest.raises((TypeError, AttributeError)):
+                validators.is_valid_email(email)
+        else:
+>           assert validators.is_valid_email(email) is expected
+E           AssertionError: assert True is False
+E            +  where True = <function is_valid_email at 0x7f89ed6a14e0>('u@ser@b.co')
+E            +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:44: AssertionError
+_____________________ test_is_valid_email[user@bco-False] ______________________
+
+email = 'user@bco', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            # Дүрэм 1: '@' тэмдэгт яг нэг байх ёстой
+            ("user@b.co", True),
+            ("userb.co", False),              # '@' байхгүй
+            ("user@@b.co", False),            # '@' хоёр байна
+            ("u@ser@b.co", False),            # '@' хоёр байна
+    
+            # Дүрэм 2: '@'-ийн дараах хэсэгт дор хаяж нэг '.' байх ёстой
+            ("user@b.co", True),              # Нэг цэг
+            ("user@b.c.o", True),             # Олон цэг
+            ("user@bco", False),              # Цэг байхгүй
+            ("user@.co", True),               # спек тодорхойгүй: домэйны цэгийн байрлал
+            ("user@b.", True),                # спек тодорхойгүй: цэгийн дараах хэсэг хоосон
+    
+            # Дүрэм 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой
+            ("a@b.co", True),                 # Хамгийн бага нэг тэмдэгт
+            ("@b.co", False),                 # Хоосон хэсэг
+            ("@@b.co", False),                # Хоосон хэсэг болон олон '@'
+    
+            # Дүрэм 4: test.com домэйныг хүлээж авахгүй
+            ("user@test.com", False),
+            ("user@test.com.example", True),
+            ("user@mytest.com", True),
+            ("user@test.org", True),
+            ("user@TEST.COM", False),         # спек тодорхойгүй: том, жижиг үсгийн ялгаа
+    
+            # спек тодорхойгүй: None болон тэмдэгт мөр биш оролт
+            (None, False),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+        if email is None:
+            with pytest.raises((TypeError, AttributeError)):
+                validators.is_valid_email(email)
+        else:
+>           assert validators.is_valid_email(email) is expected
+E           AssertionError: assert True is False
+E            +  where True = <function is_valid_email at 0x7f89ed6a14e0>('user@bco')
+E            +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:44: AssertionError
+_______________________ test_is_valid_email[@b.co-False] _______________________
+
+email = '@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            # Дүрэм 1: '@' тэмдэгт яг нэг байх ёстой
+            ("user@b.co", True),
+            ("userb.co", False),              # '@' байхгүй
+            ("user@@b.co", False),            # '@' хоёр байна
+            ("u@ser@b.co", False),            # '@' хоёр байна
+    
+            # Дүрэм 2: '@'-ийн дараах хэсэгт дор хаяж нэг '.' байх ёстой
+            ("user@b.co", True),              # Нэг цэг
+            ("user@b.c.o", True),             # Олон цэг
+            ("user@bco", False),              # Цэг байхгүй
+            ("user@.co", True),               # спек тодорхойгүй: домэйны цэгийн байрлал
+            ("user@b.", True),                # спек тодорхойгүй: цэгийн дараах хэсэг хоосон
+    
+            # Дүрэм 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой
+            ("a@b.co", True),                 # Хамгийн бага нэг тэмдэгт
+            ("@b.co", False),                 # Хоосон хэсэг
+            ("@@b.co", False),                # Хоосон хэсэг болон олон '@'
+    
+            # Дүрэм 4: test.com домэйныг хүлээж авахгүй
+            ("user@test.com", False),
+            ("user@test.com.example", True),
+            ("user@mytest.com", True),
+            ("user@test.org", True),
+            ("user@TEST.COM", False),         # спек тодорхойгүй: том, жижиг үсгийн ялгаа
+    
+            # спек тодорхойгүй: None болон тэмдэгт мөр биш оролт
+            (None, False),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+        if email is None:
+            with pytest.raises((TypeError, AttributeError)):
+                validators.is_valid_email(email)
+        else:
+>           assert validators.is_valid_email(email) is expected
+E           AssertionError: assert True is False
+E            +  where True = <function is_valid_email at 0x7f89ed6a14e0>('@b.co')
+E            +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:44: AssertionError
+______________________ test_is_valid_email[@@b.co-False] _______________________
+
+email = '@@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            # Дүрэм 1: '@' тэмдэгт яг нэг байх ёстой
+            ("user@b.co", True),
+            ("userb.co", False),              # '@' байхгүй
+            ("user@@b.co", False),            # '@' хоёр байна
+            ("u@ser@b.co", False),            # '@' хоёр байна
+    
+            # Дүрэм 2: '@'-ийн дараах хэсэгт дор хаяж нэг '.' байх ёстой
+            ("user@b.co", True),              # Нэг цэг
+            ("user@b.c.o", True),             # Олон цэг
+            ("user@bco", False),              # Цэг байхгүй
+            ("user@.co", True),               # спек тодорхойгүй: домэйны цэгийн байрлал
+            ("user@b.", True),                # спек тодорхойгүй: цэгийн дараах хэсэг хоосон
+    
+            # Дүрэм 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой
+            ("a@b.co", True),                 # Хамгийн бага нэг тэмдэгт
+            ("@b.co", False),                 # Хоосон хэсэг
+            ("@@b.co", False),                # Хоосон хэсэг болон олон '@'
+    
+            # Дүрэм 4: test.com домэйныг хүлээж авахгүй
+            ("user@test.com", False),
+            ("user@test.com.example", True),
+            ("user@mytest.com", True),
+            ("user@test.org", True),
+            ("user@TEST.COM", False),         # спек тодорхойгүй: том, жижиг үсгийн ялгаа
+    
+            # спек тодорхойгүй: None болон тэмдэгт мөр биш оролт
+            (None, False),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+        if email is None:
+            with pytest.raises((TypeError, AttributeError)):
+                validators.is_valid_email(email)
+        else:
+>           assert validators.is_valid_email(email) is expected
+E           AssertionError: assert True is False
+E            +  where True = <function is_valid_email at 0x7f89ed6a14e0>('@@b.co')
+E            +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:44: AssertionError
+___________________ test_is_valid_email[user@TEST.COM-False] ___________________
+
+email = 'user@TEST.COM', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            # Дүрэм 1: '@' тэмдэгт яг нэг байх ёстой
+            ("user@b.co", True),
+            ("userb.co", False),              # '@' байхгүй
+            ("user@@b.co", False),            # '@' хоёр байна
+            ("u@ser@b.co", False),            # '@' хоёр байна
+    
+            # Дүрэм 2: '@'-ийн дараах хэсэгт дор хаяж нэг '.' байх ёстой
+            ("user@b.co", True),              # Нэг цэг
+            ("user@b.c.o", True),             # Олон цэг
+            ("user@bco", False),              # Цэг байхгүй
+            ("user@.co", True),               # спек тодорхойгүй: домэйны цэгийн байрлал
+            ("user@b.", True),                # спек тодорхойгүй: цэгийн дараах хэсэг хоосон
+    
+            # Дүрэм 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой
+            ("a@b.co", True),                 # Хамгийн бага нэг тэмдэгт
+            ("@b.co", False),                 # Хоосон хэсэг
+            ("@@b.co", False),                # Хоосон хэсэг болон олон '@'
+    
+            # Дүрэм 4: test.com домэйныг хүлээж авахгүй
+            ("user@test.com", False),
+            ("user@test.com.example", True),
+            ("user@mytest.com", True),
+            ("user@test.org", True),
+            ("user@TEST.COM", False),         # спек тодорхойгүй: том, жижиг үсгийн ялгаа
+    
+            # спек тодорхойгүй: None болон тэмдэгт мөр биш оролт
+            (None, False),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+        if email is None:
+            with pytest.raises((TypeError, AttributeError)):
+                validators.is_valid_email(email)
+        else:
+>           assert validators.is_valid_email(email) is expected
+E           AssertionError: assert True is False
+E            +  where True = <function is_valid_email at 0x7f89ed6a14e0>('user@TEST.COM')
+E            +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:44: AssertionError
+_________________ test_valid_email_negative_cases[user@@b.co] __________________
+
+email = 'user@@b.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userb.co",
+            "user@@b.co",
+            "@b.co",
+            "user@bco",
+            "user@test.com",
+        ],
+    )
+    def test_valid_email_negative_cases(email):
+        """Спецификацийн дор хаяж нэг шаардлагыг зөрчсөн имэйл."""
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7f89ed6a14e0>('user@@b.co')
+E        +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:115: AssertionError
+____________________ test_valid_email_negative_cases[@b.co] ____________________
+
+email = '@b.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userb.co",
+            "user@@b.co",
+            "@b.co",
+            "user@bco",
+            "user@test.com",
+        ],
+    )
+    def test_valid_email_negative_cases(email):
+        """Спецификацийн дор хаяж нэг шаардлагыг зөрчсөн имэйл."""
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7f89ed6a14e0>('@b.co')
+E        +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:115: AssertionError
+__________________ test_valid_email_negative_cases[user@bco] ___________________
+
+email = 'user@bco'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userb.co",
+            "user@@b.co",
+            "@b.co",
+            "user@bco",
+            "user@test.com",
+        ],
+    )
+    def test_valid_email_negative_cases(email):
+        """Спецификацийн дор хаяж нэг шаардлагыг зөрчсөн имэйл."""
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7f89ed6a14e0>('user@bco')
+E        +    where <function is_valid_email at 0x7f89ed6a14e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_is_valid_email[user@@b.co-False] - A...
+FAILED tests_ai/test_validators.py::test_is_valid_email[u@ser@b.co-False] - A...
+FAILED tests_ai/test_validators.py::test_is_valid_email[user@bco-False] - Ass...
+FAILED tests_ai/test_validators.py::test_is_valid_email[@b.co-False] - Assert...
+FAILED tests_ai/test_validators.py::test_is_valid_email[@@b.co-False] - Asser...
+FAILED tests_ai/test_validators.py::test_is_valid_email[user@TEST.COM-False]
+FAILED tests_ai/test_validators.py::test_valid_email_negative_cases[user@@b.co]
+FAILED tests_ai/test_validators.py::test_valid_email_negative_cases[@b.co] - ...
+FAILED tests_ai/test_validators.py::test_valid_email_negative_cases[user@bco]
+========================= 9 failed, 33 passed in 0.05s =========================
